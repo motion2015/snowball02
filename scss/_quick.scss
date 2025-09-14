@@ -1,0 +1,75 @@
+.quick {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  > div {
+  }
+  &__customer {
+    color: $blue9f;
+
+    &__title {
+      font-size: 18px;
+    }
+    &__number {
+      font-size: 34px;
+    }
+  }
+  &__list {
+    display: flex;
+    gap: 10px;
+    width: 75%;
+    li {
+      flex: 1;
+      height: 280px;
+      // background-color: $white;
+      background-color: $gray222;
+      align-content: flex-end;
+      &:hover {
+        a {
+          background-color: $blue1f;
+          border-radius: 0 0 50% 0;
+          color: $white;
+          &::before {
+            background-position: 0 bottom !important;
+          }
+        }
+      }
+      @for $i from 1 through 5 {
+        &:nth-child(#{$i}) {
+          a {
+            &::before {
+              background: url('../images/quick_icon' + $i + '.png')
+                no-repeat
+                0
+                0 /
+                100%
+                auto;
+              //dbackground-size: cover;
+            }
+          }
+        }
+      }
+      a {
+        position: relative;
+        transition: 0.3s;
+        background-color: $white;
+        display: flex;
+        align-items: flex-end;
+        height: 100%;
+        width: 100%;
+        padding: 40px;
+        color: $gray222;
+        &::before {
+          content: '';
+          display: block;
+          width: 80px;
+          height: 80px;
+          position: absolute;
+          left: 40px;
+          top: 40px;
+          transition: 0.3s;
+        }
+      }
+    }
+  }
+}
